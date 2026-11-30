@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESMO IO 2026 Poster Authors</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px;
+    font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif;
+    background: #f3f3f3; color: #222;
+  }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 { margin: 0 0 8px; font-size: 2rem; color: #2c3440; }
+  .subtitle { margin: 0 auto; max-width: 900px; font-size: 1.05rem; color: #6b7a90; line-height: 1.45; }
+  .poster { display: block; margin-top: 6px; }
+  .poster b { color: #2a3a6b; }
+  .grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 28px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .card {
+    background: #ebe5d8; border-radius: 10px; padding: 22px 26px;
+    width: 440px; max-width: 100%;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.16); }
+  .card h2 { margin: 0; font-size: 1.25rem; color: #2a3a6b; }
+  .head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .row { margin: 6px 0; font-size: .95rem; word-break: break-word; }
+  .label { font-weight: 600; color: #6b7a90; }
+  .row a { color: inherit; text-decoration: none; }
+  .row a:hover { text-decoration: underline; }
+  .icons { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .icons a {
+    width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
+    color: #fff; font: 700 12px/1 Arial, sans-serif; text-decoration: none;
+    transition: transform .15s;
+  }
+  .icons a:hover { transform: scale(1.15); }
+  .orcid { background: #a6ce39; border-radius: 50% !important; }
+  .linkedin { background: #0a66c2; }
+  .x { background: #000; }
+  .scholar { background: #4285f4; }
+  .researchgate { background: #00ccbb; }
+  .scopus { background: #e9711c; border-radius: 50% !important; }
+  footer { text-align: center; margin-top: 40px; font-size: .8rem; color: #999; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+</header>
+
+<main class="grid" id="authors"></main>
+
+<footer id="footer"></footer>
+
+<script>
+/* ============ EDIT YOUR DETAILS HERE ============ */
+const PAGE = {
+  title: "ESMO Immuno-Oncology & Advanced Therapies Congress 2026",
+  posters: [
+    "Rethinking Monotherapy in Colorectal Cancer: ICI Combination Versus Monotherapy in Conventional and Reconstructed IPD MA",
+    "Exploratory Effect Modification of RT-Immunotherapy Benefit in Lung Cancer: MA With Reconstructed IPD Analysis"
+  ],
+  footer: "Created by Ahmed S.A Osman"
+};
+
+// Leave any field as "" to hide it.
+const AUTHORS = [
+  {
+    name: "Ahmed S.A Osman",
+    photo: "images/osman.jpg",
+    privateEmail: "ahmedsayedosman272@gmail.com",
+    institutionalEmail: "ahmed.osman@negida.com",
+    phone: "+201017263984",
+    orcid: "",
+    linkedin: "",
+    x: "https://x.com/ahmedsa76792757",
+    scholar: "https://scholar.google.com/citations?hl=en&user=skLszJAAAAAJ",
+    researchgate: "https://www.researchgate.net/profile/Ahmed-Osman-87",
+    scopus: ""
+  },
+  {
+    name: "Mohamed Hany Ellithy",
+    photo: "images/ellithy.jpg",
+    privateEmail: "mohamedelliethy31@gmail.com",
+    institutionalEmail: "",
+    phone: "",
+    orcid: "", linkedin: "", x: "", scholar: "", researchgate: "", scopus: ""
+  }
+];
+/* ================================================ */
+
+const ICONS = [
+  ["orcid", "iD", "ORCID"],
+  ["linkedin", "in", "LinkedIn"],
+  ["x", "𝕏", "X"],
+  ["scholar", "G", "Google Scholar"],
+  ["researchgate", "R<sup style='font-size:7px'>G</sup>", "ResearchGate"],
+  ["scopus", "Sc", "Scopus"]
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.title = PAGE.title;
+document.getElementById("title").textContent = PAGE.title;
+document.getElementById("subtitle").innerHTML = PAGE.posters
+  .map((p, i) => `<span class="poster"><b>Poster ${i + 1}:</b> ${esc(p)}</span>`).join("");
+document.getElementById("footer").textContent = PAGE.footer;
+
+document.getElementById("authors").innerHTML = AUTHORS.map(a => {
+  const row = (label, val, href) => val
+    ? `<div class="row"><span class="label">${label}:</span> <a href="${href}${esc(val)}">${esc(val)}</a></div>` : "";
+  const icons = ICONS.filter(([k]) => a[k])
+    .map(([k, txt, title]) => `<a class="${k}" href="${esc(a[k])}" target="_blank" rel="noopener" title="${title}">${txt}</a>`)
+    .join("");
+  const photo = a.photo
+    ? `<div class="avatar"><img src="${esc(a.photo)}" alt="${esc(a.name)}"
+         ></div>` : "";
+  return `<section class="card">
+    <div class="head">${photo}<h2>${esc(a.name)}</h2></div>
+    ${row("Private Email", a.privateEmail, "mailto:")}
+    ${row("Institutional Email", a.institutionalEmail, "mailto:")}
+    ${row("Phone", a.phone, "tel:")}
+    ${icons ? `<div class="icons">${icons}</div>` : ""}
+  </section>`;
+}).join("");
+</script>
+</body>
+</html>
